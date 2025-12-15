@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install flask requests
+
+COPY seaweedfs_filer_auth.py /app/
+
+CMD ["python", "seaweedfs_filer_auth.py"]
+

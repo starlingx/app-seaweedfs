@@ -1,0 +1,4 @@
+helm-charts/custom/seaweedfs-extras-helm
+helm-charts/upstream/seaweedfs-operator-helm
+python3-k8sapp-seaweedfs
+stx-seaweedfs-helm

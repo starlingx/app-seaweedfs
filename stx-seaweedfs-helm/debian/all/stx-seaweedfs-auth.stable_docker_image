@@ -1,0 +1,4 @@
+BUILDER=docker
+LABEL=stx-seaweedfs-auth
+DOCKER_CONTEXT=../../docker/stx-seaweedfs-auth
+DOCKER_FILE=../../docker/stx-seaweedfs-auth/Dockerfile.debian

@@ -1,0 +1,59 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+{{- if .Values.filerProxy.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.filerProxy.service.name }}
+  namespace: {{ .Values.seaweed.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.filerProxy.service.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.filerProxy.service.name }}
+    spec:
+      serviceAccountName: seaweedfs-extras
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+{{- with .Values.filerProxy.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+{{- end }}
+{{- if .Values.filerProxy.tolerations }}
+      tolerations:
+{{ toYaml .Values.filerProxy.tolerations | indent 8 }}
+{{- end }}
+      containers:
+        - name: nginx
+          image: {{ .Values.filerProxy.nginxImage }}
+          ports:
+            - containerPort: {{ .Values.filerProxy.nginx.listenPort }}
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+          resources:
+{{ toYaml .Values.filerProxy.resources.nginx | indent 12 }}
+        - name: auth
+          image: {{ .Values.filerProxy.authImage }}
+          env:
+            - name: OS_AUTH_URL
+              value: {{ .Values.filerProxy.keystone.authUrl | quote }}
+            - name: ADMIN_ROLE_NAME
+              value: {{ .Values.filerProxy.keystone.adminRoleName | quote }}
+          ports:
+            - containerPort: {{ .Values.filerProxy.auth.port }}
+          resources:
+{{ toYaml .Values.filerProxy.resources.auth | indent 12 }}
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: {{ .Values.filerProxy.configMapName }}
+{{- end }}

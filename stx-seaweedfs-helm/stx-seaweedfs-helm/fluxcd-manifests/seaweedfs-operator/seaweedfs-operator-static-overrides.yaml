@@ -1,0 +1,36 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+image:
+  registry: docker.io
+  repository: chrislusf/seaweedfs-operator
+  tag: 1.0.5
+  pullPolicy: IfNotPresent
+  pullSecrets: default-registry-key
+
+webhook:
+  enabled: true
+  initContainer:
+    # -- Image for webhook readiness check init container
+    image: curlimages/curl:8.13.0
+
+podLabels:
+  app.starlingx.io/component: platform
+
+nodeSelector: { "node-role.kubernetes.io/control-plane": "" }
+
+tolerations:
+  - key: "node-role.kubernetes.io/master"
+    operator: "Exists"
+    effect: "NoSchedule"
+  - key: "node-role.kubernetes.io/control-plane"
+    operator: "Exists"
+    effect: "NoSchedule"
+
+resources:
+  requests:
+    cpu: 0
+    memory: 0

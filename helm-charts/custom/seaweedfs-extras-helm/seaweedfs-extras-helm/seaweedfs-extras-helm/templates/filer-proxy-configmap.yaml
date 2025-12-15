@@ -1,0 +1,59 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+{{- if .Values.filerProxy.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.filerProxy.configMapName }}
+  namespace: {{ .Release.Namespace }}
+data:
+  nginx.conf: |
+    worker_processes  1;
+
+    events { worker_connections  1024; }
+
+    http {
+      client_max_body_size 1024m;
+
+      # 1) Upstream definition for the SeaweedFS filer service
+      upstream filer_backend {
+        server {{ .Values.filerProxy.filer.serviceName }}:{{ .Values.filerProxy.filer.servicePort }};
+      }
+
+      # 2) Upstream definition for the local authentication service (auth container)
+      upstream auth_backend {
+        server 127.0.0.1:{{ .Values.filerProxy.auth.port }};
+      }
+
+      server {
+        listen {{ .Values.filerProxy.nginx.listenPort }};
+        listen [::]:{{ .Values.filerProxy.nginx.listenPort }};
+
+        # 3) Internal endpoint used by nginx to perform authentication checks
+        location = /auth {
+          internal;
+          proxy_pass http://auth_backend;
+          proxy_pass_request_body off;
+          proxy_set_header Content-Length "";
+          proxy_set_header X-Original-URI $request_uri;
+          proxy_set_header X-Original-Method $request_method;
+          proxy_set_header X-Auth-Token $http_x_auth_token;
+        }
+
+        # 4) External endpoint exposed to clients (curl, dcmanager, etc.)
+        location / {
+          # Perform authentication via /auth before proxying to the filer
+          auth_request /auth;
+
+          # If /auth returns 200, proxy to the Filer
+          proxy_pass http://filer_backend;
+          proxy_set_header Host $host;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+      }
+    }
+{{- end }}

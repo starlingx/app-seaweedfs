@@ -1,0 +1,21 @@
+Source: stx-seaweedfs-helm
+Section: libs
+Priority: optional
+Maintainer: StarlingX Developers <starlingx-discuss@lists.starlingx.io>
+Build-Depends: debhelper-compat (= 13),
+ python3-k8sapp-seaweedfs,
+ python3-k8sapp-seaweedfs-wheels,
+ seaweedfs-operator-helm,
+ seaweedfs-extras-helm,
+ build-info
+Standards-Version: 4.5.1
+Homepage: https://www.starlingx.io
+
+Package: stx-seaweedfs-helm
+Section: libs
+Architecture: any
+Depends: ${misc:Depends}
+Description: StarlingX SeaweedFS FluxCD Helm Charts
+ This package contains FluxCD Helm charts and application metadata for the
+ SeaweedFS application on StarlingX, including the operator, and the
+ core SeaweedFS cluster (master/volume/filer).

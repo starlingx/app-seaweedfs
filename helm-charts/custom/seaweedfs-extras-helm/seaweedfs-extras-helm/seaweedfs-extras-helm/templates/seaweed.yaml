@@ -1,0 +1,89 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+{{- if .Values.applyCR }}
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Seaweed
+metadata:
+  name: {{ .Values.seaweed.name }}
+  namespace: {{ .Values.seaweed.namespace }}
+spec:
+  image: {{ .Values.seaweed.image }}
+  volumeServerDiskCount: {{ .Values.seaweed.volumeServerDiskCount | default 1 }}
+  master:
+    template:
+      spec:
+        imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+    replicas: {{ .Values.seaweed.masterReplicas }}
+    volumeSizeLimitMB: {{ default 1024 .Values.seaweed.master.volumeSizeLimitMB }}
+    requests:
+      cpu: {{ .Values.seaweed.resources.requests.cpu | quote }}
+      memory: {{ .Values.seaweed.resources.requests.memory | quote }}
+{{- with .Values.seaweed.nodeSelector }}
+    nodeSelector: {{- toYaml . | nindent 6 }}
+{{- end }}
+{{- if .Values.seaweed.tolerations }}
+    tolerations:
+{{ toYaml .Values.seaweed.tolerations | indent 6 }}
+{{- end }}
+  volume:
+    template:
+      spec:
+        imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+    replicas: {{ .Values.seaweed.volumeReplicas }}
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/component: volume
+              app.kubernetes.io/instance: {{ .Values.seaweed.name }}
+          topologyKey: kubernetes.io/hostname
+{{- with .Values.seaweed.nodeSelector }}
+    nodeSelector: {{- toYaml . | nindent 6 }}
+{{- end }}
+{{- if .Values.seaweed.tolerations }}
+    tolerations:
+{{ toYaml .Values.seaweed.tolerations | indent 6 }}
+{{- end }}
+    requests:
+      storage: {{ .Values.seaweed.volumeSizeGi }}Gi
+      cpu: {{ .Values.seaweed.resources.requests.cpu | quote }}
+      memory: {{ .Values.seaweed.resources.requests.memory | quote }}
+    {{- if .Values.seaweed.storageClassName }}
+    storageClassName: "{{ .Values.seaweed.storageClassName }}"
+    {{- end }}
+  filer:
+    template:
+      spec:
+        imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+    replicas: 1
+    requests:
+      cpu: {{ .Values.seaweed.resources.requests.cpu | quote }}
+      memory: {{ .Values.seaweed.resources.requests.memory | quote }}
+{{- if .Values.seaweed.filer.maxMB }}
+    maxMB:
+{{ toYaml .Values.seaweed.filer.maxMB | indent 6 }}
+{{- end }}
+{{- with .Values.seaweed.nodeSelector }}
+    nodeSelector: {{- toYaml . | nindent 6 }}
+{{- end }}
+{{- if .Values.seaweed.tolerations }}
+    tolerations:
+{{ toYaml .Values.seaweed.tolerations | indent 6 }}
+{{- end }}
+    {{- if .Values.seaweed.filerConfig }}
+    config: |-
+{{ tpl .Values.seaweed.filerConfig . | indent 6 }}
+    {{- end }}
+    {{- if hasKey .Values.seaweed "s3" }}
+    s3:
+{{ toYaml .Values.seaweed.s3 | indent 6 }}
+    {{- end }}
+{{- end }}

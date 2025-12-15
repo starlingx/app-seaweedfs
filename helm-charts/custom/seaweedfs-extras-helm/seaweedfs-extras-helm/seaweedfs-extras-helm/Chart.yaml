@@ -1,0 +1,12 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+apiVersion: v2
+name: seaweedfs-extras
+description: Helper resources for SeaweedFS
+type: application
+version: 0.1.0
+appVersion: "0.1"

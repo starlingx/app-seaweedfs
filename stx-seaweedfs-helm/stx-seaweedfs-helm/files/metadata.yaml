@@ -1,0 +1,23 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+app_name: APP_REPLACE_NAME
+app_version: APP_REPLACE_VERSION
+helm_repo: HELM_REPLACE_REPO
+maintain_user_overrides: true
+maintain_attributes: true
+
+upgrades:
+  auto_update: true
+
+supported_k8s_version:
+  minimum: 1.32.2
+
+behavior:
+  platform_managed_app: yes
+  desired_state: uploaded
+
+# class: storage

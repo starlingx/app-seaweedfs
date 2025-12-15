@@ -1,0 +1,29 @@
+Source: python3-k8sapp-seaweedfs
+Section: libs
+Priority: optional
+Maintainer: StarlingX Developers <starlingx-discuss@lists.starlingx.io>
+Build-Depends: debhelper-compat (= 13),
+ dh-python,
+ python3-all,
+ python3-pbr,
+ python3-setuptools,
+ python3-wheel,
+ build-info
+Standards-Version: 4.5.1
+Homepage: https://www.starlingx.io
+
+Package: python3-k8sapp-seaweedfs
+Section: libs
+Architecture: any
+Depends: ${misc:Depends}, ${python3:Depends}
+Description: StarlingX Sysinv SeaweedFS Extensions
+ This package contains sysinv plugins for the SeaweedFS K8S
+ application used by the StarlingX application framework.
+
+Package: python3-k8sapp-seaweedfs-wheels
+Section: libs
+Architecture: any
+Depends: ${misc:Depends}, ${python3:Depends}, python3-wheel
+Description: StarlingX Sysinv SeaweedFS Extension Wheels
+ This package contains python wheels for the SeaweedFS K8S
+ application plugins.

@@ -1,0 +1,23 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+applyCR: true
+
+seaweed:
+  masterReplicas: 3
+  master:
+    volumeSizeLimitMB: 1024
+
+  volumeReplicas: 1
+  volumeSizeGi: 10
+  storageClassName: [] # default
+
+  filerConfig: |
+    [leveldb2]
+      enabled = true
+      dir = "/tmp/filerldb2"
+
+  s3: {}

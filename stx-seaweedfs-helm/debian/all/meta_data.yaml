@@ -1,0 +1,9 @@
+---
+debname: stx-seaweedfs-helm
+debver: 1.0-1
+src_path: stx-seaweedfs-helm
+revision:
+  dist: $STX_DIST
+  GITREVCOUNT:
+    BASE_SRCREV: 4d0d10fe3ecec2ffacf824793301b84b95911125
+    SRC_DIR: ${MY_REPO}/stx/app-seaweedfs

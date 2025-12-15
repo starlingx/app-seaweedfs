@@ -1,0 +1,15 @@
+---
+debname: seaweedfs-operator-helm
+debver: 0.1-0
+dl_path:
+  name: seaweedfs-operator-0.1.8.tgz
+  url: https://github.com/seaweedfs/seaweedfs-operator/releases/download/seaweedfs-operator-0.1.8/seaweedfs-operator-0.1.8.tgz
+  sha256sum: "c7f29a36f95c4771d830b9713cba3c44a899d511aeffd2c3e4a5193b80c324fb"
+src_files:
+  - seaweedfs-operator-helm/files/Makefile
+revision:
+  dist: $STX_DIST
+  stx_patch: 0
+  GITREVCOUNT:
+    BASE_SRCREV: 4d0d10fe3ecec2ffacf824793301b84b95911125
+    SRC_DIR: ${MY_REPO}/stx/app-seaweedfs/helm-charts/upstream/seaweedfs-operator-helm

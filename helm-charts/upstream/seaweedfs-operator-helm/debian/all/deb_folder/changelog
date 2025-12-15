@@ -1,0 +1,5 @@
+seaweedfs-operator-helm (0.1-0) unstable; urgency=medium
+
+  * Initial packaging of SeaweedFS Operator Helm chart.
+
+ -- Enzo Candotti <enzo.candotti@windriver.com>  Tue, 28 Oct 2025 17:12:00 -0300

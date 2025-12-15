@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+namespace: seaweedfs
+resources:
+  - helmrelease.yaml
+secretGenerator:
+  - name: seaweedfs-operator-static-overrides
+    files:
+      - seaweedfs-operator-static-overrides.yaml
+  - name: seaweedfs-operator-system-overrides
+    files:
+      - seaweedfs-operator-system-overrides.yaml
+generatorOptions:
+  disableNameSuffixHash: true

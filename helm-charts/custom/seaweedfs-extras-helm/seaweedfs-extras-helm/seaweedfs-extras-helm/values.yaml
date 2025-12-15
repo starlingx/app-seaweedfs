@@ -1,0 +1,78 @@
+#
+# Copyright (c) 2025 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+applyCR: true
+
+imagePullSecretName: default-registry-key
+
+seaweed:
+  name: seaweed
+  namespace: seaweedfs
+  image: chrislusf/seaweedfs:3.97
+  masterReplicas: 3
+  master:
+    volumeSizeLimitMB: 1024
+  filer:
+    maxMB: 8
+
+  volumeReplicas: 1
+  volumeSizeGi: 10
+  storageClassName: [] # default
+  volumeServerDiskCount: 1
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+  - key: "node-role.kubernetes.io/control-plane"
+    effect: "NoSchedule"
+  filerConfig: |
+    [leveldb2]
+      enabled = true
+      dir = "/tmp/filerldb2"
+
+  s3: {}
+
+  resources:
+    requests:
+      cpu: "0"
+      memory: "0"
+
+filerProxy:
+  enabled: true
+  nginxImage: nginx:1.27-alpine
+  # TODO (ecandott): update when the image is created as part of the build
+  authImage: registry.local:9001/starlingx/seaweedfs-filer-auth:1.0
+  configMapName: seaweed-filer-proxy-nginx-conf
+
+  nginx:
+    listenPort: 8080
+    clientMaxBodySize: 1024m
+
+  auth:
+    port: 9000
+
+  filer:
+    serviceName: seaweed-filer
+    servicePort: 8888
+
+  service:
+    name: seaweed-filer-proxy
+    type: ClusterIP
+    port: 8888
+    targetPort: 8080
+
+  keystone:
+    authUrl: "http://controller.internal:5000/v3"
+    adminRoleName: "admin"
+
+  resources:
+    nginx:
+      requests:
+        cpu: "0"
+        memory: "0"
+    auth:
+      requests:
+        cpu: "0"
+        memory: "0"

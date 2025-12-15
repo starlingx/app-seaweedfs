@@ -1,0 +1,5 @@
+python3-k8sapp-seaweedfs (1.0-1) unstable; urgency=medium
+
+  * Initial sysinv plugin for the SeaweedFS app.
+
+ -- Enzo Candotti <enzo.candotti@windriver.com>  Tue, 28 Oct 2025 17:18:00 -0300

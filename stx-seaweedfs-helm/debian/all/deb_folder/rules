@@ -59,10 +59,11 @@ override_dh_auto_build:
 #	Cleanup staging
 	rm -rf $(STAGING)
 
+# TODO(ecandott): Uncomment when the app is intended to be part of the build
 override_dh_auto_install:
 	# Install the app tar file.
-	install -d -m 755 $(APP_FOLDER)
-	install -p -D -m 755 $(APP_TARBALL) $(APP_FOLDER)
+	# install -d -m 755 $(APP_FOLDER)
+	# install -p -D -m 755 $(APP_TARBALL) $(APP_FOLDER)
 
 override_dh_auto_test:
 

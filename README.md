@@ -76,7 +76,14 @@ Image reference used in-cluster:
 
 ## Build and publish `stx-seaweedfs-auth`
 
-### Build the image
+### Build the image and packages
+
+This app is not part of the build, since its installation in
+/usr/local/share/applications/helm is commented out. Uncomment the relevant lines in
+stx-seaweedfs-helm/debian/all/deb_folder/rules and
+stx-seaweedfs-helm/debian/all/deb_folder/stx-seaweedfs-helm.install to install
+the tarball in the applications directory.
+
 ```bash
 docker pull starlingx/stx-debian:master-stable-latest
 
@@ -100,7 +107,6 @@ sudo docker push registry.local:9001/starlingx/seaweedfs-filer-auth:1.0
 ```
 ### Mirror required images into registry.local:9001
 
-
 ```bash
 sudo docker login registry.local:9001 -u admin
 
@@ -108,6 +114,7 @@ sudo docker login registry.local:9001 -u admin
 imgs=(
   docker.io/chrislusf/seaweedfs-operator:1.0.5
   docker.io/chrislusf/seaweedfs:3.97
+  docker.io/nginx:1.27-alpine
 )
 
 for i in "${imgs[@]}"; do

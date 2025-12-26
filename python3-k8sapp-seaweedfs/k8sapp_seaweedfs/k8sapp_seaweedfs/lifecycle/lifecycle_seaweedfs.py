@@ -25,11 +25,8 @@ class SeaweedfsAppLifecycleOperator(lifecycle_base.AppLifecycleOperator):
     def app_lifecycle_actions(self, context, conductor_obj, app_op, app, hook_info):
         """Perform lifecycle actions for an operation."""
 
-        # FluxCD request hooks
-        if hook_info.lifecycle_type == LifecycleConstants.APP_LIFECYCLE_TYPE_RBD:
-            return
         # Resources
-        elif hook_info.lifecycle_type == LifecycleConstants.APP_LIFECYCLE_TYPE_RESOURCE:
+        if hook_info.lifecycle_type == LifecycleConstants.APP_LIFECYCLE_TYPE_RESOURCE:
             if hook_info.operation == constants.APP_APPLY_OP:
                 if hook_info.relative_timing == LifecycleConstants.APP_LIFECYCLE_TIMING_PRE:
                     lifecycle_utils.create_local_registry_secrets(app_op, app, hook_info)
